@@ -1,16 +1,65 @@
-# React + Vite
+# React Arrow Demo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is a small React project for testing arrows on rendered LaTeX math.
 
-Currently, two official plugins are available:
+It uses:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React for the webpage
+- Vite for local development and building
+- MathJax for rendering LaTeX
+- SVG for drawing arrows
 
-## React Compiler
+## What The Demo Does
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The main demo renders a LaTeX equation and draws a curved arrow between two marked parts of the equation.
 
-## Expanding the ESLint configuration
+The LaTeX uses `\cssId` to mark arrow targets:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```latex
+\cssId{arrow-from}{x}
+\cssId{arrow-to}{a\sin\theta}
+```
+
+React finds those two rendered math pieces, measures where they are on the page, and draws an SVG arrow between them.
+
+## Files To Look At
+
+```text
+src/CurvedArrowDemo.jsx  main arrow demo
+src/ArrowExample.jsx     original prototype
+src/App.jsx              shows both demos
+src/App.css              styling for the demos
+```
+
+## Build
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+The built site is created in:
+
+```text
+dist/
+```
+## Run Locally
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the local development server:
+
+```bash
+npm run dev
+```
+
+Then open the local URL printed in Terminal, usually:
+
+```text
+http://localhost:5173/
+```
